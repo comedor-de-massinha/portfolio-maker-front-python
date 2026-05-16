@@ -1,0 +1,570 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "OpenAPI definition",
+    "version": "v0"
+  },
+  "servers": [
+    {
+      "url": "https://portfoliomakerback.onrender.com",
+      "description": "Generated server url"
+    }
+  ],
+  "paths": {
+    "/portfolios/save": {
+      "post": {
+        "tags": [
+          "portfolio-controller"
+        ],
+        "operationId": "savePortfolio",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PortfolioRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Portfolio"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/login": {
+      "post": {
+        "tags": [
+          "usuario-controller"
+        ],
+        "operationId": "authenticate",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UsuarioRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/JwtResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/cadastro": {
+      "post": {
+        "tags": [
+          "usuario-controller"
+        ],
+        "operationId": "criarUsuario",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UsuarioRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/JwtResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/portfolios": {
+      "get": {
+        "tags": [
+          "portfolio-controller"
+        ],
+        "operationId": "getPortfolios",
+        "parameters": [
+          {
+            "name": "without",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Portfolio"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/portfolios/username/{portfolioUsername}": {
+      "get": {
+        "tags": [
+          "portfolio-controller"
+        ],
+        "operationId": "getPortfolioByUsername",
+        "parameters": [
+          {
+            "name": "portfolioUsername",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Portfolio"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/portfolios/email/{portfolioEmail}": {
+      "get": {
+        "tags": [
+          "portfolio-controller"
+        ],
+        "operationId": "getPortfolioByEmail",
+        "parameters": [
+          {
+            "name": "portfolioEmail",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Portfolio"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "CodigoRecuperacaoSenhaRequest": {
+        "required": [
+          "codigo",
+          "email",
+          "novaSenha"
+        ],
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string"
+          },
+          "codigo": {
+            "type": "string"
+          },
+          "novaSenha": {
+            "maxLength": 64,
+            "minLength": 3,
+            "type": "string"
+          }
+        }
+      },
+      "JwtResponse": {
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string"
+          }
+        }
+      },
+      "ExperienciaRequest": {
+        "required": [
+          "ordem"
+        ],
+        "type": "object",
+        "properties": {
+          "ordem": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "nome": {
+            "maxLength": 40,
+            "minLength": 0,
+            "type": "string"
+          },
+          "empresa": {
+            "maxLength": 40,
+            "minLength": 0,
+            "type": "string"
+          },
+          "descricao": {
+            "maxLength": 300,
+            "minLength": 0,
+            "type": "string"
+          },
+          "dataInicio": {
+            "type": "string",
+            "format": "date"
+          },
+          "dataFim": {
+            "type": "string",
+            "format": "date"
+          },
+          "atual": {
+            "type": "boolean"
+          }
+        }
+      },
+      "Imagem": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          }
+        }
+      },
+      "ImagemRequest": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "data": {
+            "type": "string"
+          }
+        }
+      },
+      "LinkRequest": {
+        "type": "object",
+        "properties": {
+          "nome": {
+            "maxLength": 15,
+            "minLength": 0,
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          }
+        }
+      },
+      "PortfolioRequest": {
+        "required": [
+          "nome",
+          "username"
+        ],
+        "type": "object",
+        "properties": {
+          "username": {
+            "maxLength": 20,
+            "minLength": 0,
+            "pattern": "^[a-zA-Z0-9 _-]+$",
+            "type": "string"
+          },
+          "nome": {
+            "maxLength": 30,
+            "minLength": 0,
+            "type": "string"
+          },
+          "breveDescricao": {
+            "maxLength": 80,
+            "minLength": 0,
+            "type": "string"
+          },
+          "descricao": {
+            "maxLength": 400,
+            "minLength": 0,
+            "type": "string"
+          },
+          "foto": {
+            "$ref": "#/components/schemas/ImagemRequest"
+          },
+          "habilidades": {
+            "uniqueItems": true,
+            "type": "array",
+            "items": {
+              "maxLength": 15,
+              "minLength": 0,
+              "type": "string"
+            }
+          },
+          "projetos": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProjetoRequest"
+            }
+          },
+          "experiencias": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExperienciaRequest"
+            }
+          },
+          "background": {
+            "$ref": "#/components/schemas/ImagemRequest"
+          },
+          "localizacao": {
+            "maxLength": 50,
+            "minLength": 0,
+            "type": "string"
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LinkRequest"
+            }
+          }
+        }
+      },
+      "ProjetoRequest": {
+        "required": [
+          "nome",
+          "ordem"
+        ],
+        "type": "object",
+        "properties": {
+          "ordem": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "nome": {
+            "maxLength": 40,
+            "minLength": 1,
+            "type": "string"
+          },
+          "descricao": {
+            "maxLength": 400,
+            "minLength": 0,
+            "type": "string"
+          },
+          "linkDoProjeto": {
+            "type": "string"
+          },
+          "linkDoRepositorio": {
+            "type": "string"
+          },
+          "linkYoutube": {
+            "type": "string"
+          },
+          "imagem": {
+            "$ref": "#/components/schemas/Imagem"
+          },
+          "tecnologias": {
+            "uniqueItems": true,
+            "type": "array",
+            "items": {
+              "maxLength": 15,
+              "minLength": 0,
+              "type": "string"
+            }
+          }
+        }
+      },
+      "Experiencia": {
+        "type": "object",
+        "properties": {
+          "ordem": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "nome": {
+            "type": "string"
+          },
+          "empresa": {
+            "type": "string"
+          },
+          "descricao": {
+            "type": "string"
+          },
+          "dataInicio": {
+            "type": "string",
+            "format": "date"
+          },
+          "dataFim": {
+            "type": "string",
+            "format": "date"
+          },
+          "atual": {
+            "type": "boolean"
+          }
+        }
+      },
+      "Link": {
+        "type": "object",
+        "properties": {
+          "nome": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          }
+        }
+      },
+      "Portfolio": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "username": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "nome": {
+            "type": "string"
+          },
+          "breveDescricao": {
+            "type": "string"
+          },
+          "descricao": {
+            "type": "string"
+          },
+          "foto": {
+            "$ref": "#/components/schemas/Imagem"
+          },
+          "habilidades": {
+            "uniqueItems": true,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "projetos": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Projeto"
+            }
+          },
+          "experiencias": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Experiencia"
+            }
+          },
+          "background": {
+            "$ref": "#/components/schemas/Imagem"
+          },
+          "localizacao": {
+            "type": "string"
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Link"
+            }
+          }
+        }
+      },
+      "Projeto": {
+        "type": "object",
+        "properties": {
+          "ordem": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "nome": {
+            "type": "string"
+          },
+          "descricao": {
+            "type": "string"
+          },
+          "linkDoProjeto": {
+            "type": "string"
+          },
+          "linkDoRepositorio": {
+            "type": "string"
+          },
+          "linkYoutube": {
+            "type": "string"
+          },
+          "imagem": {
+            "$ref": "#/components/schemas/Imagem"
+          },
+          "tecnologias": {
+            "uniqueItems": true,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "UsuarioRequest": {
+        "required": [
+          "email",
+          "senha"
+        ],
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string"
+          },
+          "senha": {
+            "maxLength": 64,
+            "minLength": 3,
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
